@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: traceback-ai-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build --workspace=shared && npm run build --workspace=server
+    startCommand: node server/dist/index.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_MODEL
+        value: gemini-3-flash-preview
+      - key: APP_ORIGIN
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CSRF_SECRET
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: MATCH_WEIGHT_VISUAL
+        value: "30"
+      - key: MATCH_WEIGHT_DESCRIPTION
+        value: "25"
+      - key: MATCH_WEIGHT_CATEGORY_ATTR
+        value: "20"
+      - key: MATCH_WEIGHT_LOCATION
+        value: "15"
+      - key: MATCH_WEIGHT_TIME
+        value: "10"
