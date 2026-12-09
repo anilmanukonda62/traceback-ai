@@ -21,9 +21,12 @@ server/uploads/
 logs/
 *.log
 
-# OS & Editor
+# Editor & deploy cache
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+.vercel/
 *.tsbuildinfo
+
+.vercel
